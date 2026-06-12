@@ -7,11 +7,12 @@
 
 import Foundation
 
-/// The five AI backends the user can select.
+/// The six AI backends the user can select.
 enum AIModelOption: String, CaseIterable, Identifiable, Codable {
     case keyword          = "Keyword Matcher"
     case coreML           = "Core ML Classifier"
     case foundationModels = "Apple Intelligence"
+    case gemmaOnDevice    = "Gemma 4 (on-device)"
     case claudeAPI        = "Claude API"
     case reactAgent       = "ReAct Agent"
 
@@ -23,6 +24,7 @@ enum AIModelOption: String, CaseIterable, Identifiable, Codable {
         case .keyword:          return "K"
         case .coreML:           return "ML"
         case .foundationModels: return "AI"
+        case .gemmaOnDevice:    return "Gemma"
         case .claudeAPI:        return "Claude"
         case .reactAgent:       return "ReAct"
         }
@@ -34,6 +36,7 @@ enum AIModelOption: String, CaseIterable, Identifiable, Codable {
         case .keyword:          return "textformat.abc"
         case .coreML:           return "cpu"
         case .foundationModels: return "brain.head.profile"
+        case .gemmaOnDevice:    return "sparkles.rectangle.stack"
         case .claudeAPI:        return "network"
         case .reactAgent:       return "arrow.triangle.2.circlepath.circle"
         }
@@ -52,8 +55,8 @@ enum AIModelOption: String, CaseIterable, Identifiable, Codable {
 
     /// Whether this backend sends data over the network.
     /// Used by PrivacyManager.isEngineBlocked(_:) to enforce Privacy Mode.
-    /// Keyword and Core ML run entirely on-device; Foundation Models uses Apple's
-    /// on-device stack; Claude API and ReAct both make outbound calls to Anthropic.
+    /// Keyword, Core ML, Foundation Models, and Gemma all run entirely
+    /// on-device; Claude API and ReAct make outbound calls to Anthropic.
     var requiresNetwork: Bool {
         self == .claudeAPI || self == .reactAgent
     }
@@ -65,6 +68,7 @@ enum AIModelOption: String, CaseIterable, Identifiable, Codable {
         case .keyword:          return "On-Device"
         case .coreML:           return "On-Device"
         case .foundationModels: return "On-Device (Apple)"
+        case .gemmaOnDevice:    return "On-Device (Gemma 4)"
         case .claudeAPI:        return "Anthropic"
         case .reactAgent:       return "Anthropic (multi-call)"
         }
@@ -75,6 +79,7 @@ enum AIModelOption: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .keyword, .coreML: return "On-Device"
         case .foundationModels: return "Apple AI"
+        case .gemmaOnDevice:    return "On-Device LLM"
         case .claudeAPI:        return "Cloud"
         case .reactAgent:       return "Cloud + Tools"
         }
@@ -89,6 +94,8 @@ enum AIModelOption: String, CaseIterable, Identifiable, Codable {
             return "Core ML text classifier stub. Swap in a .mlmodel to activate real inference."
         case .foundationModels:
             return "On-device LLM via Apple Intelligence (iOS 26+). Private by design."
+        case .gemmaOnDevice:
+            return "Gemma 4 E2B running locally via MediaPipe. Conversational, fully offline."
         case .claudeAPI:
             return "Single call to Claude Haiku via Anthropic API. Requires API key."
         case .reactAgent:

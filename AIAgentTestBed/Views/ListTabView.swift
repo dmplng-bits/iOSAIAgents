@@ -36,6 +36,7 @@ struct ListTabView: View {
         MockItem(id: "8",  name: "H&M Crew Neck Sweater", category: "Clothing",    quantity: 45),
         MockItem(id: "9",  name: "Fossil Gen 6 Watch",    category: "Accessories", quantity: 9),
         MockItem(id: "10", name: "New Balance 574",       category: "Footwear",    quantity: 18),
+        MockItem(id: "11",  name: "Nike classic Low",       category: "Footwear",    quantity: 20)
     ]
 
     private var filteredItems: [MockItem] {

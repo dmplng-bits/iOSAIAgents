@@ -113,6 +113,13 @@ enum AgentEngineFactory {
                 return KeywordMatchEngine()
             }
 
+        case .gemmaOnDevice:
+            // Conversational on-device LLM via the AIAgentTestbedKit SPM.
+            // Initialization is lazy; if the .task bundle isn't present
+            // the engine surfaces a `.notAvailable` error and the existing
+            // alert pipeline tells the user how to fix it.
+            return GemmaOnDeviceEngine()
+
         case .claudeAPI:
             return ClaudeAPIEngine(apiKey: apiKey)
 

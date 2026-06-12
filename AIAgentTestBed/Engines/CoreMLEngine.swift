@@ -120,7 +120,8 @@ struct CoreMLEngine: AgentEngine {
             return .navigate(.list)
 
         case .openDetail:
-            let triggers = ["open item", "view item", "show item", "detail for", "detail of", "detail", "about"]
+            let triggers = ["open item", "view item", "show item", "detail for", "detail of", "detail", "about",
+            "open"]
             for trigger in triggers {
                 if let range = originalCommand.range(of: trigger) {
                     let remainder = originalCommand[range.upperBound...]
