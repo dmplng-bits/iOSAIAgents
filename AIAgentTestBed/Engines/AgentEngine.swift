@@ -22,10 +22,13 @@ struct EngineResult: Sendable {
     let action: AgentAction
 
     /// Token consumption reported by the engine.
-    /// `nil` for on-device engines (Keyword, CoreML, FoundationModels) that
-    /// don't make API calls and have no token concept.
-    /// Non-nil for ClaudeAPIEngine (extracted from response.usage) and
-    /// ReActEngine (accumulated across all tool-call iterations).
+    /// `nil` for engines with no token concept (Keyword, CoreML).
+    /// Non-nil for ClaudeAPIEngine (extracted from response.usage),
+    /// ReActEngine (accumulated across all tool-call iterations), and — as of
+    /// WWDC26 — FoundationModelsEngine, which now reports input/output token
+    /// counts (plus cached and reasoning tokens) via `response.usage`. Those
+    /// on-device tokens are free, so they show in the activity log but are kept
+    /// out of the cloud cost estimator.
     let tokenUsage: TokenUsage?
 
     /// How many tool calls were made during this result.

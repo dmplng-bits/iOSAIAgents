@@ -34,6 +34,26 @@ struct TokenUsage: Sendable {
     let inputTokens  : Int
     let outputTokens : Int
 
+    /// Input tokens served from the model's prompt cache, when the backend reports it.
+    /// Foundation Models exposes this via `response.usage.input.cachedTokenCount`
+    /// (WWDC26). Cloud REST engines that don't surface caching leave this at 0.
+    let cachedInputTokens: Int
+
+    /// Output tokens spent on hidden reasoning, when the backend reports it.
+    /// Foundation Models exposes this via `response.usage.output.reasoningTokenCount`
+    /// (WWDC26). 0 when the backend doesn't separate reasoning from visible output.
+    let reasoningOutputTokens: Int
+
+    init(inputTokens: Int,
+         outputTokens: Int,
+         cachedInputTokens: Int = 0,
+         reasoningOutputTokens: Int = 0) {
+        self.inputTokens = inputTokens
+        self.outputTokens = outputTokens
+        self.cachedInputTokens = cachedInputTokens
+        self.reasoningOutputTokens = reasoningOutputTokens
+    }
+
     var totalTokens: Int { inputTokens + outputTokens }
 
     /// Anthropic Claude Haiku pricing as of early 2026:

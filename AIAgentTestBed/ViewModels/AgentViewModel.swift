@@ -324,7 +324,11 @@ final class AgentViewModel {
 
             // Record token usage in the rate limiter so cost estimate switches
             // from the flat-rate fallback to actual token-based pricing.
-            if let usage = result.tokenUsage {
+            // Only cloud engines carry a dollar cost — on-device engines such as
+            // Foundation Models now report token counts too (WWDC26), but they run
+            // for free, so their tokens stay out of the cost estimator and are
+            // surfaced per-entry in the activity log instead.
+            if let usage = result.tokenUsage, selectedModel.requiresNetwork {
                 rateLimiter.recordTokens(usage)
             }
 
