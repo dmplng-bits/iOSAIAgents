@@ -2,7 +2,7 @@
 
 A SwiftUI iOS learning project that runs natural language commands through **five different AI backends** side‑by‑side — keyword matching, Core ML, Apple Intelligence, Claude API, and a ReAct tool‑calling agent — so you can compare how each one parses the same input and what it costs in latency, privacy, and capability.
 
-Built on iOS 17+ (with optional iOS 26 Apple Intelligence path), Swift Concurrency, the `@Observable` macro, and App Intents. Every cloud call is gated behind PII detection, rate limits, prompt sanitization, and explicit consent.
+Built on iOS 26.4+ (the minimum for the Foundation Models token-usage and context APIs introduced at WWDC 2026), Swift Concurrency, the `@Observable` macro, and App Intents. Every cloud call is gated behind PII detection, rate limits, prompt sanitization, and explicit consent.
 
 ## Why this exists
 
@@ -16,7 +16,7 @@ It doubles as a sandbox for the privacy and safety patterns I think every agent 
 |---|---|---|---|
 | **Keyword Matcher** | On‑device | Free | Regex + keyword rules. Instant. The honest baseline. |
 | **Core ML Classifier** | On‑device | Free | Scaffold for an `MLTextClassifier`. Swap in a trained `.mlmodel` to activate. |
-| **Apple Intelligence** | On‑device | Free | `LanguageModelSession` via Foundation Models. iOS 26+ only. |
+| **Apple Intelligence** | On‑device | Free | `LanguageModelSession` via Foundation Models. iOS 26.4+. |
 | **Claude API** | Anthropic cloud | Paid | Single Messages API call to Claude Haiku. Requires an API key. |
 | **ReAct Agent** | Anthropic cloud | Paid | Multi‑turn ReAct loop: Claude reasons, calls tools (web fetch, navigation, shortcut runner), observes, iterates up to 10 steps. |
 
@@ -91,8 +91,8 @@ AIAgentTestBed/
 | Requirement | Version | Notes |
 |---|---|---|
 | macOS | 14 Sonoma or later | Needed to run Xcode 15+ |
-| Xcode | 15.0 or later | Xcode 16+ recommended, 26 beta required for the Apple Intelligence backend |
-| iOS Deployment Target | 17.0 | iOS 26+ only needed if you want to use the Apple Intelligence engine |
+| Xcode | 27.0 or later | Ships the iOS 26.4 SDK with the Foundation Models token-usage and Private Cloud Compute APIs |
+| iOS Deployment Target | 26.4 | Required for the Foundation Models `tokenCount`/`usage` APIs and the Private Cloud Compute backend |
 | Anthropic API key | optional | Only required for the Claude API and ReAct backends. Get one at [console.anthropic.com](https://console.anthropic.com) |
 | Apple Developer account | optional | Free account is fine. Only needed to run on a physical device |
 
@@ -108,7 +108,7 @@ cd AIAgentTestBed
 1. Double‑click `AIAgentTestBed.xcodeproj` (or run `open AIAgentTestBed.xcodeproj` from the terminal).
 2. Wait for Xcode to finish indexing. Swift Package Manager will resolve any dependencies automatically on first open.
 3. In the top toolbar, choose the `AIAgentTestBed` scheme and pick a destination:
-   - **Simulator:** any iPhone 15 or newer running iOS 17+. iPhone 15 Pro on iOS 26 if you want to exercise Apple Intelligence.
+   - **Simulator:** any iPhone 15 Pro or newer running iOS 26.4+ to exercise Apple Intelligence and Private Cloud Compute.
    - **Device:** plug your iPhone in, select it from the destination menu, and make sure it's unlocked and trusted.
 4. Press **⌘R** (or Product → Run) to build and launch.
 
