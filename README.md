@@ -17,6 +17,7 @@ It doubles as a sandbox for the privacy and safety patterns I think every agent 
 | **Keyword Matcher** | On‑device | Free | Regex + keyword rules. Instant. The honest baseline. |
 | **Core ML Classifier** | On‑device | Free | Scaffold for an `MLTextClassifier`. Swap in a trained `.mlmodel` to activate. |
 | **Apple Intelligence** | On‑device | Free | `LanguageModelSession` via Foundation Models. iOS 26.4+. |
+| **Private Cloud Compute** | Apple private cloud | Free | Apple's server model via `PrivateCloudComputeLanguageModel`. 32K context, no API key, end‑to‑end private. iOS 26.4+. |
 | **Claude API** | Anthropic cloud | Paid | Single Messages API call to Claude Haiku. Requires an API key. |
 | **ReAct Agent** | Anthropic cloud | Paid | Multi‑turn ReAct loop: Claude reasons, calls tools (web fetch, navigation, shortcut runner), observes, iterates up to 10 steps. |
 

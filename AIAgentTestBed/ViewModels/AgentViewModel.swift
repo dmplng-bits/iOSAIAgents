@@ -225,10 +225,16 @@ final class AgentViewModel {
             return
         }
 
-        // ── Gate 2: Foundation Models iOS version ─────────────────────────────
+        // ── Gate 2: Apple model iOS version ───────────────────────────────────
         if selectedModel == .foundationModels {
             if #unavailable(iOS 26) {
                 showsiOS26ToastMessage = "Apple Intelligence requires iOS 26+. Falling back to Keyword Matcher."
+                // Falls through — factory handles degradation automatically
+            }
+        }
+        if selectedModel == .privateCloudCompute {
+            if #unavailable(iOS 26.4) {
+                showsiOS26ToastMessage = "Private Cloud Compute requires iOS 26.4+. Falling back to Keyword Matcher."
                 // Falls through — factory handles degradation automatically
             }
         }
@@ -324,11 +330,11 @@ final class AgentViewModel {
 
             // Record token usage in the rate limiter so cost estimate switches
             // from the flat-rate fallback to actual token-based pricing.
-            // Only cloud engines carry a dollar cost — on-device engines such as
-            // Foundation Models now report token counts too (WWDC26), but they run
+            // Only billed engines carry a dollar cost — Foundation Models and
+            // Private Cloud Compute now report token counts too (WWDC26) but run
             // for free, so their tokens stay out of the cost estimator and are
             // surfaced per-entry in the activity log instead.
-            if let usage = result.tokenUsage, selectedModel.requiresNetwork {
+            if let usage = result.tokenUsage, selectedModel.incursCloudCost {
                 rateLimiter.recordTokens(usage)
             }
 

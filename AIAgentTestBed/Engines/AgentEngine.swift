@@ -116,6 +116,15 @@ enum AgentEngineFactory {
                 return KeywordMatchEngine()
             }
 
+        case .privateCloudCompute:
+            // Apple's server model over Private Cloud Compute. Needs the 26.4
+            // SDK/runtime; falls back to Keyword on older OS, same as above.
+            if #available(iOS 26.4, *) {
+                return PrivateCloudComputeEngine()
+            } else {
+                return KeywordMatchEngine()
+            }
+
         case .gemmaOnDevice:
             // Conversational on-device LLM via the AIAgentTestbedKit SPM.
             // Initialization is lazy; if the .task bundle isn't present

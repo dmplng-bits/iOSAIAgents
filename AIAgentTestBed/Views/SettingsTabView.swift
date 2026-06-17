@@ -175,6 +175,14 @@ struct SettingsTabView: View {
             } else {
                 return "Requires iOS 26+. Falls back to Keyword Matcher on this device."
             }
+        case .privateCloudCompute:
+            if #available(iOS 26.4, *) {
+                return "Apple's server model over Private Cloud Compute. 32K context, no API key, free, end-to-end private."
+            } else {
+                return "Requires iOS 26.4+. Falls back to Keyword Matcher on this device."
+            }
+        case .gemmaOnDevice:
+            return "Gemma 4 E2B running locally via MediaPipe. Conversational and fully offline. Requires the bundled .task model."
         case .claudeAPI:
             return "Calls Anthropic REST API. Requires API key above. Uses claude-haiku-4-5 for low cost."
         case .reactAgent:

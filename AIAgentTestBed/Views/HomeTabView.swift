@@ -164,6 +164,10 @@ struct HomeTabView: View {
             return "Scaffold for Core ML MLTextClassifier. Swap in a trained .mlmodel."
         case .foundationModels:
             return "Apple LanguageModelSession on-device LLM. Requires iOS 26 + entitlement."
+        case .privateCloudCompute:
+            return "Apple's server model over Private Cloud Compute. 32K context, no API key, free, end-to-end private. Requires iOS 26.4."
+        case .gemmaOnDevice:
+            return "Gemma 4 E2B running locally via MediaPipe. Conversational, fully offline."
         case .claudeAPI:
             return "REST call to Anthropic /v1/messages. Requires API key in Settings."
         case .reactAgent:

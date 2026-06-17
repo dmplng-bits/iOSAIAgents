@@ -92,7 +92,7 @@ struct FoundationModelsEngine: AgentEngine {
                 generating: ParsedCommand.self
             )
 
-            let action = action(from: response.content)
+            let action = mapAction(from: response.content)
             let usage  = tokenUsage(from: response)
             return EngineResult(action: action, tokenUsage: usage, toolCallCount: 0)
 
@@ -110,7 +110,7 @@ struct FoundationModelsEngine: AgentEngine {
     // MARK: - Mapping
 
     /// Maps the model's structured output onto the app's `AgentAction`.
-    private func action(from parsed: ParsedCommand) -> AgentAction {
+    private func mapAction(from parsed: ParsedCommand) -> AgentAction {
         let action = parsed.action.lowercased().trimmingCharacters(in: .whitespaces)
         let target = parsed.target.lowercased().trimmingCharacters(in: .whitespaces)
         let param  = parsed.param.trimmingCharacters(in: .whitespacesAndNewlines)

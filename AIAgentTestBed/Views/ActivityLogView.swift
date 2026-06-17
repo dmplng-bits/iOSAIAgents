@@ -137,11 +137,13 @@ struct ActivityLogView: View {
 
     private func modelColor(_ model: AIModelOption) -> Color {
         switch model {
-        case .keyword:          return .gray
-        case .coreML:           return .blue
-        case .foundationModels: return .purple
-        case .claudeAPI:        return .orange
-        case .reactAgent:       return .red
+        case .keyword:            return .gray
+        case .coreML:             return .blue
+        case .foundationModels:   return .purple
+        case .privateCloudCompute: return .indigo
+        case .gemmaOnDevice:      return .teal
+        case .claudeAPI:          return .orange
+        case .reactAgent:         return .red
         }
     }
 }
